@@ -20,7 +20,7 @@ let package = Package(
             name: "_MPVKit",
             dependencies: [
                 "Libmpv", "_FFmpeg", "Libuchardet", "Libbluray",
-                .target(name: "Libluajit", condition: .when(platforms: [.macOS])),
+                "Libluajit",
             ],
             path: "Sources/_MPVKit",
             linkerSettings: [
@@ -57,7 +57,7 @@ let package = Package(
             name: "_MPVKit-GPL",
             dependencies: [
                 "Libmpv-GPL", "_FFmpeg-GPL", "Libuchardet", "Libbluray",
-                .target(name: "Libluajit", condition: .when(platforms: [.macOS])),
+                "Libluajit",
             ],
             path: "Sources/_MPVKit-GPL",
             linkerSettings: [
@@ -91,6 +91,10 @@ let package = Package(
             ]
         ),
 
+        // libmpv and FFmpeg are built from this branch with `make build platform=ios enable-gpl`
+        // (LuaJIT, the Yoru patches, and extra FFmpeg decoders and filters) and published as
+        // a release of the fork. iOS only: device and simulator. To iterate locally, point
+        // these eight at `dist/release/xcframework/<name>.xcframework`.
         .binaryTarget(
             name: "Libmpv-GPL",
             url: "https://github.com/HankunYu/MPVKit/releases/download/yoru-0.42.0-1/Libmpv-GPL.xcframework.zip",
