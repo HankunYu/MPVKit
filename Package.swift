@@ -20,7 +20,7 @@ let package = Package(
             name: "_MPVKit",
             dependencies: [
                 "Libmpv", "_FFmpeg", "Libuchardet", "Libbluray",
-                "Libluajit",
+                .target(name: "Libluajit", condition: .when(platforms: [.macOS])),
             ],
             path: "Sources/_MPVKit",
             linkerSettings: [
@@ -57,7 +57,7 @@ let package = Package(
             name: "_MPVKit-GPL",
             dependencies: [
                 "Libmpv-GPL", "_FFmpeg-GPL", "Libuchardet", "Libbluray",
-                "Libluajit",
+                .target(name: "Libluajit", condition: .when(platforms: [.macOS])),
             ],
             path: "Sources/_MPVKit-GPL",
             linkerSettings: [
@@ -91,49 +91,45 @@ let package = Package(
             ]
         ),
 
-        // libmpv and FFmpeg are built from this branch with `make build platform=ios enable-gpl`
-        // (LuaJIT, the Yoru patches, and extra FFmpeg decoders and filters) and published as
-        // a release of the fork. iOS only: device and simulator. To iterate locally, point
-        // these eight at `dist/release/xcframework/<name>.xcframework`.
         .binaryTarget(
             name: "Libmpv-GPL",
-            url: "https://github.com/HankunYu/MPVKit/releases/download/yoru-0.41.0-4/Libmpv-GPL.xcframework.zip",
-            checksum: "7c357244e8b8a820a3cc278fd97d495f558e06f2f09daf3afb2dbc4ade1bbfa8"
+            url: "https://github.com/mpvkit/MPVKit/releases/download/1.1.1/Libmpv-GPL.xcframework.zip",
+            checksum: "bc09b27cda018bde9e2e97e71427e17eef0ee716f1a07aa2b7149e4ecad88dc8"
         ),
         .binaryTarget(
             name: "Libavcodec-GPL",
-            url: "https://github.com/HankunYu/MPVKit/releases/download/yoru-0.41.0-4/Libavcodec-GPL.xcframework.zip",
-            checksum: "9ef17b49c70a91bb18a4dff18fe778f2ad686557ad750788219a94d9258b9b44"
+            url: "https://github.com/mpvkit/MPVKit/releases/download/1.1.1/Libavcodec-GPL.xcframework.zip",
+            checksum: "3fdf4fcbb4d8747bde8d82a2c62f66c97646f7731d46e295cad0df2eab967400"
         ),
         .binaryTarget(
             name: "Libavdevice-GPL",
-            url: "https://github.com/HankunYu/MPVKit/releases/download/yoru-0.41.0-4/Libavdevice-GPL.xcframework.zip",
-            checksum: "0f1d0f57f2d9e249f40de3c18b7b3435a717b5de232bc3fc68330e45799a7ee5"
+            url: "https://github.com/mpvkit/MPVKit/releases/download/1.1.1/Libavdevice-GPL.xcframework.zip",
+            checksum: "6de0dda37eec5cfd389a73029e61cf8e7280d0bbeedaef42174d53e8d735f76b"
         ),
         .binaryTarget(
             name: "Libavformat-GPL",
-            url: "https://github.com/HankunYu/MPVKit/releases/download/yoru-0.41.0-4/Libavformat-GPL.xcframework.zip",
-            checksum: "eb52060f5808dab137c6a3c528074fa7832a4b5df4096cc9946e864f15232c49"
+            url: "https://github.com/mpvkit/MPVKit/releases/download/1.1.1/Libavformat-GPL.xcframework.zip",
+            checksum: "aca8f63dd14013351e248c3ac8e6e64f9db9bb082421190500dd4194f904a8ac"
         ),
         .binaryTarget(
             name: "Libavfilter-GPL",
-            url: "https://github.com/HankunYu/MPVKit/releases/download/yoru-0.41.0-4/Libavfilter-GPL.xcframework.zip",
-            checksum: "99c651003fccf9fb8ce1b6e565a1c60bd74cf75248c45728ab6c70e9acae62a5"
+            url: "https://github.com/mpvkit/MPVKit/releases/download/1.1.1/Libavfilter-GPL.xcframework.zip",
+            checksum: "f14a36b8a5595a2650ead4836bf3fa0135068731e0cd6bed97b9e69b82ba7c68"
         ),
         .binaryTarget(
             name: "Libavutil-GPL",
-            url: "https://github.com/HankunYu/MPVKit/releases/download/yoru-0.41.0-4/Libavutil-GPL.xcframework.zip",
-            checksum: "28731b1905a69f77812dddf74b7f4d963657d9fa00e9e3fea9308797e4260245"
+            url: "https://github.com/mpvkit/MPVKit/releases/download/1.1.1/Libavutil-GPL.xcframework.zip",
+            checksum: "bbe0a36f9f17a0c508d9803d23ac8e22309f8a6997a838e38a60b5d843b62d8b"
         ),
         .binaryTarget(
             name: "Libswresample-GPL",
-            url: "https://github.com/HankunYu/MPVKit/releases/download/yoru-0.41.0-4/Libswresample-GPL.xcframework.zip",
-            checksum: "557e60a3227dffa1028863c44f707336ccec8e22e40dcbe85c01b3f73288df80"
+            url: "https://github.com/mpvkit/MPVKit/releases/download/1.1.1/Libswresample-GPL.xcframework.zip",
+            checksum: "1cb1c656345875e6e17d7b2d35046e04bd903b7d220d4a7bae04b5670aa87364"
         ),
         .binaryTarget(
             name: "Libswscale-GPL",
-            url: "https://github.com/HankunYu/MPVKit/releases/download/yoru-0.41.0-4/Libswscale-GPL.xcframework.zip",
-            checksum: "0527cbca9012176bc4bab6926e817b214fec0c47388469d89a4ef6ea7cb26118"
+            url: "https://github.com/mpvkit/MPVKit/releases/download/1.1.1/Libswscale-GPL.xcframework.zip",
+            checksum: "5dee64d7bc6154da86bdf6510e718b744ddb8823593018d934dbd823f656a012"
         ),
         //AUTO_GENERATE_TARGETS_BEGIN//
 
@@ -245,8 +241,8 @@ let package = Package(
 
         .binaryTarget(
             name: "Libplacebo",
-            url: "https://github.com/mpvkit/libplacebo-build/releases/download/7.360.1/Libplacebo.xcframework.zip",
-            checksum: "2fa3d54cb81f302d6f11c7b2f509af30944381c3b11ee9d35096eb4637a6e2dd"
+            url: "https://github.com/mpvkit/libplacebo-build/releases/download/7.387.0/Libplacebo.xcframework.zip",
+            checksum: "91ac15e77a4c26e69234c0f5e6c727a900c157fdcb62504eb8ec2f800dde627f"
         ),
 
         .binaryTarget(
@@ -257,38 +253,38 @@ let package = Package(
 
         .binaryTarget(
             name: "Libavcodec",
-            url: "https://github.com/mpvkit/MPVKit/releases/download/1.1.0-n9.0.2/Libavcodec.xcframework.zip",
-            checksum: "d516e904490c711c2875dd238d7d8d9f4f46e335829cb8ee7e0e1623e952e372"
+            url: "https://github.com/mpvkit/MPVKit/releases/download/1.1.1/Libavcodec.xcframework.zip",
+            checksum: "e597b100ea857e45dacad62672009a6370b0964ce1c39d0af79863708934b985"
         ),
         .binaryTarget(
             name: "Libavdevice",
-            url: "https://github.com/mpvkit/MPVKit/releases/download/1.1.0-n9.0.2/Libavdevice.xcframework.zip",
-            checksum: "f29bde9d8f788337996f8b2759645a6e22e9056e4bc1e3494458193405f50a5d"
+            url: "https://github.com/mpvkit/MPVKit/releases/download/1.1.1/Libavdevice.xcframework.zip",
+            checksum: "dacf84b1f6f7254ed73913b7d5db6f4ee6bfae3a8f6b0c49480cd76db47749eb"
         ),
         .binaryTarget(
             name: "Libavformat",
-            url: "https://github.com/mpvkit/MPVKit/releases/download/1.1.0-n9.0.2/Libavformat.xcframework.zip",
-            checksum: "0a840424d7a2d971687d6e96d995e21420cce1b27dae74687ff4f5f31dc36e73"
+            url: "https://github.com/mpvkit/MPVKit/releases/download/1.1.1/Libavformat.xcframework.zip",
+            checksum: "1cfb7753d4b22a6e16ad25e575a3ad1d6c8198bd853d5b91e41e356bd35551f9"
         ),
         .binaryTarget(
             name: "Libavfilter",
-            url: "https://github.com/mpvkit/MPVKit/releases/download/1.1.0-n9.0.2/Libavfilter.xcframework.zip",
-            checksum: "e764dc3b3d36abb26d6d0ae2f0c6a1de0b80a453f3ca4bf2bb6596c0f6464b19"
+            url: "https://github.com/mpvkit/MPVKit/releases/download/1.1.1/Libavfilter.xcframework.zip",
+            checksum: "aebc37aa113344c4f153614e6f54ca605343b936f56dde4caaa4179be21a5091"
         ),
         .binaryTarget(
             name: "Libavutil",
-            url: "https://github.com/mpvkit/MPVKit/releases/download/1.1.0-n9.0.2/Libavutil.xcframework.zip",
-            checksum: "0ca518d2a3eab22763310d8bcdc977494ddb3daf3dc3b73a2ed84c5eefc13f75"
+            url: "https://github.com/mpvkit/MPVKit/releases/download/1.1.1/Libavutil.xcframework.zip",
+            checksum: "116a9a04bd6b5ff806bf81bfbf9522d9574a22fe734f79b9091afc1ae3c41e36"
         ),
         .binaryTarget(
             name: "Libswresample",
-            url: "https://github.com/mpvkit/MPVKit/releases/download/1.1.0-n9.0.2/Libswresample.xcframework.zip",
-            checksum: "49edabb3c2e7fb97e6458f2e6a2fea66ab567b55258141e598fecfcd29cd9eeb"
+            url: "https://github.com/mpvkit/MPVKit/releases/download/1.1.1/Libswresample.xcframework.zip",
+            checksum: "5bce241b231e006c31abb3023082b7b7474f8201bb126dfa93fc929ddf3aaef4"
         ),
         .binaryTarget(
             name: "Libswscale",
-            url: "https://github.com/mpvkit/MPVKit/releases/download/1.1.0-n9.0.2/Libswscale.xcframework.zip",
-            checksum: "5aebc8107219d518d8e89f0af97365ff9758f91b3096a7d5c1a16e092745de39"
+            url: "https://github.com/mpvkit/MPVKit/releases/download/1.1.1/Libswscale.xcframework.zip",
+            checksum: "d81d4604a1020d4748e348d5316b4ab94efa04dced90a20fdd82a31ec99cd197"
         ),
 
         .binaryTarget(
@@ -305,8 +301,8 @@ let package = Package(
 
         .binaryTarget(
             name: "Libmpv",
-            url: "https://github.com/mpvkit/MPVKit/releases/download/1.1.0-n9.0.2/Libmpv.xcframework.zip",
-            checksum: "1d8651bebfe467bd5408751647de692cdacb1d19ba825e11785d770bc88c3225"
+            url: "https://github.com/mpvkit/MPVKit/releases/download/1.1.1/Libmpv.xcframework.zip",
+            checksum: "260b538f948e077afc1516b44ae3a4849651ceb4ee501392c54108b748398305"
         ),
         //AUTO_GENERATE_TARGETS_END//
     ]
